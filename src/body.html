@@ -1,0 +1,77 @@
+<canvas id="view" aria-label="黑洞实时画面。拖动环绕，双指缩放，点一下盘面放光斑。" role="img" tabindex="0"></canvas>
+<div id="tags" aria-hidden="true"></div>
+
+<header id="top">
+  <h1>指尖黑洞</h1>
+  <p id="where">正在启动…</p>
+</header>
+
+<aside id="ray" hidden>
+  <canvas id="rayMap" width="264" height="216" aria-hidden="true"></canvas>
+  <p id="rayText" aria-live="polite"></p>
+  <button id="rayClose" class="x" aria-label="关闭">×</button>
+</aside>
+
+<div id="hint" aria-live="polite">拖动环绕，双指缩放，点一下盘面</div>
+
+<section id="hud" hidden>
+  <p id="say" aria-live="polite"></p>
+  <dl>
+    <div><dt id="hudDistName">离视界</dt><dd id="hudDist"></dd></div>
+    <div><dt>你的表走了</dt><dd id="hudTime"></dd></div>
+  </dl>
+  <button id="back">回到外面</button>
+</section>
+
+<section id="panelTune" class="panel" hidden aria-label="调节">
+  <label for="spin"><span>自转</span><output id="spinOut"></output></label>
+  <input id="spin" type="range" min="0" max="100" step="1">
+  <label for="temp"><span>盘的温度</span><output id="tempOut"></output></label>
+  <input id="temp" type="range" min="0" max="100" step="1">
+  <label for="rate"><span>时间快慢</span><output id="rateOut"></output></label>
+  <input id="rate" type="range" min="0" max="100" step="1">
+  <div class="row">
+    <button id="tDisk" class="chip" aria-pressed="true">吸积盘</button>
+    <button id="tShift" class="chip" aria-pressed="true">频移</button>
+    <button id="tGrid" class="chip" aria-pressed="false">天球网格</button>
+    <button id="tClear" class="chip" hidden>清掉绿色光斑</button>
+  </div>
+</section>
+
+<section id="panelView" class="panel" hidden aria-label="视角">
+  <div class="row" id="views"></div>
+  <p id="viewNote"></p>
+</section>
+
+<nav id="dock" aria-label="操作">
+  <button id="bInfo"><svg viewBox="0 0 24 24" fill="none" stroke="#e6dacc" aria-hidden="true"><path d="M4 5.5c3-1.2 5.7-1 8 .8 2.3-1.8 5-2 8-.8v13c-3-1.2-5.7-1-8 .8-2.3-1.8-5-2-8-.8zM12 6.3v13"/></svg><span>讲解</span></button>
+  <button id="bTags" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#e6dacc" aria-hidden="true"><circle cx="7" cy="16.5" r="2.5"/><path d="M9 14.5 14 8h6M4 5h6"/></svg><span>标注</span></button>
+  <button id="bView" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#e6dacc" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M2.5 14.5c2 3 16.5 0 19-5.5 1-3.5-7-3-12.5-.5"/></svg><span>视角</span></button>
+  <button id="bTune" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#e6dacc" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/></svg><span>调节</span></button>
+  <button id="bFall" class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#e6dacc" aria-hidden="true"><path d="M12 3v13M7 11.5 12 17l5-5.500M5 21h14"/></svg><span>坠落</span></button>
+</nav>
+
+<article id="sheet" hidden aria-label="讲解">
+  <button id="sheetClose" class="x" aria-label="关闭讲解">×</button>
+  <h2>你看到的是什么</h2>
+  <p>画面里每个像素都是一条光线。你的设备逆着光走，按广义相对论的方程一步步算它在黑洞旁边怎么拐弯，最后落到哪里，就画什么颜色。</p>
+  <h3>中间的黑影</h3>
+  <p>它是光逃不出来的范围，不是黑洞的表面。不自转的黑洞，影子看上去约有视界的 2.6 倍大。左上角的「引力半径」就是量黑洞的尺子：不自转时，视界正好在 2 倍处。</p>
+  <h3>上下两道拱</h3>
+  <p>发光的盘其实是平的，像一张唱片。盘背面的光从黑洞上方和下方绕过来，所以你同时看见盘的上面和底面。</p>
+  <h3>一边亮，一边暗</h3>
+  <p>盘里的气体转得接近光速的一半，越靠里越快。朝你冲来的一侧更亮、更白，离你远去的一侧更暗、更红。在「调节」里关掉「频移」，两边就一样亮了。</p>
+  <h3>影子边上的细线</h3>
+  <p>那是绕了黑洞大半圈甚至更多圈才飞到你眼里的光，叫光子环。</p>
+  <h3>星空里的大圆圈</h3>
+  <p>正后方的星光从四面八方绕过来，被拉成弧线，叫爱因斯坦环。关掉「吸积盘」看得最清楚。</p>
+  <h2>哪些是算的，哪些是画的</h2>
+  <p><b>按物理算的：</b>每条光线的路径，黑影的形状和大小，盘的内缘、转速和各处的相对温度，亮暗和颜色的偏移，不同路径的光先到后到，还有坠落时镜头的轨迹。</p>
+  <p><b>为了好看画的：</b>盘上的花纹，盘的整体温度，盘没有厚度，随机撒的星星和银河，光晕和自动曝光。真实黑洞周围的气体要乱得多。</p>
+  <h2>现场核对</h2>
+  <p>有几件事数学上有精确答案。点一下，让这台设备当场算一遍，和答案对一对。</p>
+  <button id="check" class="wide">开始核对</button>
+  <div id="checkOut" aria-live="polite"></div>
+</article>
+
+<div id="fatal" hidden><div><h2 id="fatalTitle"></h2><p id="fatalText"></p></div></div>

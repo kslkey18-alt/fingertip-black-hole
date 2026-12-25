@@ -1,0 +1,17 @@
+{
+  "name": "fingertip-black-hole",
+  "version": "1.0.0",
+  "private": true,
+  "description": "核对脚本和操作测试用到的依赖。网页本身（index.html）不需要任何依赖。",
+  "type": "module",
+  "scripts": {
+    "build": "python3 src/build.py",
+    "verify": "sh verify/run.sh",
+    "test": "node verify/tests/touch.mjs && node verify/tests/flows.mjs panels && node verify/tests/flows.mjs sheet && node verify/tests/flows.mjs fall && node verify/tests/edges.mjs lift"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "jsdom": "31.3.0",
+    "koffi": "3.5.1"
+  }
+}
