@@ -1,6 +1,6 @@
 // 在 jsdom 里跑整页真实代码：WebGL2 → Mesa，2D 画布 → napi canvas，时间和手势由测试推进
 import {JSDOM,VirtualConsole} from 'jsdom'; import {readFileSync,writeFileSync} from 'fs'; import {createCanvas} from '@napi-rs/canvas'; import {WebGL2} from './gl.mjs'; import {save} from './shot.mjs';
-export function open(cssW,cssH,{dpr=2,calm=false,noext,nogl=false,html=new URL('../../index.html',import.meta.url)}={}){
+export function open(cssW,cssH,{dpr=2,calm=false,noext,nogl=false,html=new URL('../../play.html',import.meta.url)}={}){
   const vc=new VirtualConsole(),errors=[];vc.on('jsdomError',e=>errors.push(e.detail?.stack||e.message));vc.on('error',(...a)=>errors.push(a.map(String).join(' ')));vc.on('log',(...a)=>console.log('[page]',...a));
   let now=1000,raf=[],id=0,timers=[];const st={};
   const dom=new JSDOM(readFileSync(html,'utf8'),{runScripts:'dangerously',virtualConsole:vc,beforeParse(w){

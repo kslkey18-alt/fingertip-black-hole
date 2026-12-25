@@ -2,7 +2,9 @@
 
 一个在手机上就能玩的实时黑洞。每个像素都是一条光线，由显卡按旋转（克尔）黑洞的测地线方程现场计算。
 
-直接用浏览器打开 `index.html` 就能玩。它是单个文件，不加载任何外部资源，需要浏览器支持 WebGL 2。
+**[在线打开](https://kslkey18-alt.github.io/fingertip-black-hole/)**
+
+也可以下载 `play.html`，直接用浏览器打开就能玩。它是单个文件，不加载任何外部资源，需要浏览器支持 WebGL 2。
 
 ## 能做什么
 
@@ -32,7 +34,9 @@
 
 ## 目录
 
-- `src/`：源码。`physics.js` 是物理方程，`shaders.js` 是着色器，`renderer.js` 负责渲染，`app.js` 是界面。改完运行 `python3 src/build.py`，重新拼成 `index.html`。
+- `play.html`：能玩的部分，由 `src/` 拼成。
+- `index.html`、`intro/`：网页的开场。往下滑，沿自由落体的轨迹掉到视界门口，用的是同一套追光代码。
+- `src/`：源码。`physics.js` 是物理方程，`shaders.js` 是着色器，`renderer.js` 负责渲染，`app.js` 是界面。改完运行 `python3 src/build.py`，重新拼成 `play.html`；动过前三个文件的话，再运行 `node src/build-intro.mjs` 更新开场用的 `intro/hole.js`。
 - `verify/`：核对脚本。`reference.py` 是那套独立算法，`theory.py` 对照闭式解，`harness/` 让整页代码不用浏览器也能跑，`tests/` 模拟触屏操作。
 
 ## 自己跑一遍核对
@@ -49,4 +53,4 @@ npm test
 
 ## 字体
 
-标题用的是思源宋体（Noto Serif CJK SC）的子集，只嵌入了标题里出现的字，按 SIL Open Font License 1.1 授权，许可全文见 [`licenses/OFL.txt`](licenses/OFL.txt)。
+标题用的是思源宋体（Noto Serif CJK SC）的子集，只包含标题里出现的字，按 SIL Open Font License 1.1 授权，许可全文见 [`licenses/OFL.txt`](licenses/OFL.txt)。

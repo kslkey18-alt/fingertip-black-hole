@@ -10,6 +10,7 @@ html = f'''<!DOCTYPE html>
 <meta name="claude:search" content="{rd('search.txt').strip()}">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=auto">
 <meta name="theme-color" content="#050403">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060506'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23ffb25e' stroke-width='3.4'/%3E%3C/svg%3E">
 <style>
 {font}{rd('style.css')}</style>
 </head>
@@ -24,4 +25,4 @@ html = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(d, '..', 'index.html'); open(out, 'w', encoding='utf-8').write(html); print(out, len(html.encode()), '字节')
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(d, '..', 'play.html'); open(out, 'w', encoding='utf-8').write(html); print(out, len(html.encode()), '字节')
