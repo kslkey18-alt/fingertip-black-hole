@@ -1,6 +1,5 @@
 /* 四个项目的开场页共用的部分。
    没有 .js 时（脚本没开、系统要求减少动画）就是一页静态图文；有 .js 时画面钉住，由滚动带动 */
-@view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 :root{--h:1vh;--s:1vh}
 @supports(height:1lvh){:root{--h:1lvh;--s:1svh}}
